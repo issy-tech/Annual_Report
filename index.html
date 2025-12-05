@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Lighthouse — Annual Report 2025</title>
+
+  <style>
+    :root{
+      --bg: #f4f6f8;
+      --navy: #0a1f44;
+      --gold: #ffdd00;
+      --card: #ffffff;
+      --muted: #6b7a90;
+      --glass: rgba(255,255,255,0.85);
+      --shadow: 0 6px 20px rgba(10,31,68,0.12);
+      --radius: 12px;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:#0d1b3d;
+      color:var(--navy);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+
+    /* Header */
+    header{
+      position:relative;
+      height:340px;
+      color:#fff;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+    header::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: url('lighthouse.jpg') center/cover no-repeat;
+      filter: brightness(0.42);
+      z-index:0;
+    }
+    .header-text{position:relative; z-index:2; padding: 0 20px;}
+    header h1{
+      margin:0;
+      font-size:2.6rem;
+      color: var(--gold);
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.6);
+    }
+    header p{ margin:6px 0 0; font-size:1.05rem; font-style:italic; color:#fff; text-shadow: 1px 1px 8px rgba(0,0,0,0.6) }
+
+    /* Container */
+    .container{ max-width:980px; margin:28px auto; padding: 0 16px; }
+
+    /* cards */
+    .card{
+      background: #2c2c2c;
+      border-radius: var(--radius);
+      padding:18px;
+      margin-bottom:18px;
+      box-shadow: var(--shadow);
+      transform: translateY(0);
+      opacity: 0;
+      transition: transform .45s ease, opacity .45s ease;
+    }
+    .card.visible { opacity:1; transform: none; }
+    .card h2{
+  margin-top:0;
+  color:var(--gold);
+  border-left:4px solid var(--gold);
+  padding-left:10px;
+}
+    .card h3{
+        color:#6e6e6e;
+    }
+
+    .section-title{
+      color: var(--navy);
+      font-size:1.35rem;
+      margin:0 0 12px 0;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .muted{ color: var(--muted); font-size:0.95rem; margin-top:6px; }
+    
+
+    /* table members */
+    .table-wrap{ overflow:auto; border-radius:8px; }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:640px;
+      font-size:0.95rem;
+      color:#b0b0b0;
+    }
+    th, td{
+      text-align:left;
+      padding:12px 14px;
+      border-bottom:1px solid #e7eaf0;
+    }
+    th{
+      background: linear-gradient(90deg, rgba(10,31,68,0.03), rgba(10,31,68,0.01));
+      color:var(--navy);
+      font-weight:600;
+    }
+    tr:hover td{ background: #4fbdba;
+  transition: color 0.3s ease;
+}; }
+
+    /* Accordion */
+    .accordion .item{ border-radius:10px; overflow:hidden; margin-bottom:12px; border:1px solid #e8edf6;}
+    .accordion .title{
+      width:100%;
+      background:transparent;
+      padding:14px 16px;
+      text-align:left;
+      font-weight:700;
+      font-size:1rem;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      cursor:pointer;
+      color:var(--navy);
+    }
+    .accordion .title .caret{ transition: transform .25s ease; }
+    .accordion .content{ padding:14px 16px; display:none; background:#fff; color:var(--muted); line-height:1.6; }
+
+    /* small helpers */
+    .row{ display:flex; gap:16px; flex-wrap:wrap; }
+    .col{ flex:1; min-width:220px; }
+    .badge{ background:var(--gold); color:var(--navy); padding:6px 10px; border-radius:8px; font-weight:700; font-size:0.85rem; }
+    
+    
+    /* ToC */
+    .toc{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:10px; }
+    .toc a{
+      padding:8px 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid #edf2f8;
+      box-shadow: 0 4px 10px rgba(10,31,68,0.04);
+      color:var(--navy);
+      text-decoration:none;
+      font-size:0.92rem;
+    }
+
+    /* footer */
+    footer{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      background:var(--navy);
+      color: var(--gold);
+      text-align:center;
+      padding:12px 10px;
+      font-weight:600;
+      box-shadow: 0 -6px 20px rgba(10,31,68,0.12);
+    }
+
+    /* responsive */
+    @media (max-width:640px){
+      header{ height:300px }
+      header h1{ font-size:1.9rem }
+      .card{ padding:14px }
+      table{ min-width:520px }
+    }
+
+ 
+}
+    /* back to top */
+    #topBtn{
+      position:fixed;
+      right:18px;
+      bottom:86px;
+      padding:10px 12px;
+      border-radius:999px;
+      display:none;
+      background:var(--gold);
+      color:var(--navy);
+      font-weight:800;
+      box-shadow: 0 6px 18px rgba(10,31,68,0.12);
+      cursor:pointer;
+      border:none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header role="banner" aria-label="Lighthouse header">
+    <div class="header-text">
+      <h1>The Lighthouse — Annual Report 2025</h1>
+      <p>Matthew 5:16 — Let your light so shine before men…</p>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+
+    <!-- small intro card -->
+    <section id="intro" class="card" tabindex="0">
+      <div class="section-title"><h2>Introduction</h2></div>
+      <p class="muted">
+        The Bible Study & Prayer Department (The Lighthouse) exists to raise a generation of prayerful,
+        biblically grounded disciples who shine as lights in our world. This report summarizes the
+        department's activities, monthly reports, organogram and members for 2025.
+      </p>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section id="vision" class="card" tabindex="0">
+      <div class="section-title"><h2>Vision &amp; Mission</h2></div>
+      <p><strong><h3>Vision:</h3></strong> To impact our world by raising up a generation of prayerful, biblically grounded disciples who serve as shining light for the darkened world.</p>
+      <p style="margin-top:10px"><strong><h3>Mission:</h3></strong> To encourage a lifestyle of spirituality by prayer and devotion to God’s word, making prayer and bible study central to every believer.</p>
+      <p class="muted" style="margin-top:12px"><strong>Core values:</strong> Love · Excellence · Accountability · Consistency · Leadership · Spirituality</p>
+    </section>
+
+    <!-- TOC -->
+    <section id="toc" class="card" tabindex="0">
+      <div class="section-title"><h2>Table of Contents</h2></div>
+      <div class="toc" aria-hidden="false">
+        <a href="#monthly" class="toc-link">Monthly Reports</a>
+        <a href="#activities" class="toc-link">Activities</a>
+        <a href="#challenges" class="toc-link">Challenges</a>
+        <a href="#failures" class="toc-link">Failures</a>
+        <a href="#pending" class="toc-link">Pending</a>
+        <a href="#members" class="toc-link">Members</a>
+      </div>
+    </section>
+
+    <!-- Monthly Reports (Accordion) -->
+    <section id="monthly" class="card" tabindex="0">
+      <div class="section-title"><h2>Monthly Reports</h2></div>
+
+      <div class="accordion" aria-live="polite">
+        <!-- January -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            January — HOLINESS: A CONSCIOUS LIFESTYLE
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p><strong>Bible Study (29 Jan):</strong> Theme - <em>Holiness: A Conscious Lifestyle</em>. Text: Romans 12:1-2. Held on Region 51 Trailblazers WhatsApp group.</p>
+            <p><strong>Teens Thursday:</strong> Same theme; guest speaker Ekemini Abasi.</p>
+          </div>
+        </div>
+
+        <!-- February -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            February — THE LOVE OF CHRIST
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p><strong>Bible Study:</strong> Theme - <em>The Love of Christ</em>. Text: Romans 8:35-39.</p>
+            <p><strong>Speaker:</strong> Ayomide Olayinka (AHOD).</p>
+          </div>
+        </div>
+
+        <!-- March -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            March — ENTREPRENEURSHIP &amp; PRAYER NIGHT
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p><strong>Bible Study:</strong> Theme - <em>Entrepreneurship</em>. Speaker: Regional President, Ifunayah Opiah.</p>
+            <p><strong>Prayer:</strong> 21 March, Theme - <em>Grace</em> (Hebrews 4:16). Held on Google Meet; duration ~1 hour (9pm-10pm).</p>
+          </div>
+        </div>
+
+        <!-- April -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            April — No Activity
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p>There were no Lighthouse activities recorded for April.</p>
+          </div>
+        </div>
+
+        <!-- June -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            June — MORE THAN CONQUERORS &amp; GREATER WORKS
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p><strong>Bible Study:</strong> 11th — <em>More Than Conquerors</em>; 18th — regular study. Regional Monthly Prayer: 20th — <em>Greater Works</em>.</p>
+            <p><strong>Teen Thursday:</strong> 25th — <em>Recognizing My Identity</em> by Daniel Adetiloye.</p>
+          </div>
+        </div>
+
+        <!-- July -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            July — One Hour Intercession &amp; Venue Change
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p>No Bible Study or Regional Monthly Prayer Meeting were recorded in July. Teen Thursday (31 Jul): <em>Break Free From Addiction</em> by Igbon Joshua. Venue for Teen Thursday moved from Google Meet to Telegram. One-hour intercessory prayers held weekly in July.</p>
+            <p>Telegram group (official): <em>(admin note - link included in report)</em></p>
+          </div>
+        </div>
+
+        <!-- August -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            August — Bingo Challenge &amp; Kavannah Worship Night
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p>The Bingo Challenge ran all month (1–31 Aug). During RCCG 73rd Convention, Lighthouse members met physically to plan worship night, Prayer Summit and other activities. KAVANAH Worship Night 1.0: 23 Aug 2025 — a rich time of worship and prayer.</p>
+          </div>
+        </div>
+
+        <!-- September -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            September — Retreat &amp; New Converts Follow-up
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p>Lighthouse joined the Region for a one-week fast. At the Judah concert, 323 new converts were recorded and followed up by Lighthouse members. Retreat: 26–28 Sep — Theme: <em>Fire On My Altar</em>. Event ended with awards and certificates.</p>
+          </div>
+        </div>
+
+        <!-- October -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            October — Prayers for the Nation &amp; 30 Days Intercession
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p>Prayers for the Nation (Oct 1). 30 Days of Intercession (2–31 Oct) for new converts and spiritual growth. Bible study topics included <em>God Needs Us</em> and <em>Be Different</em>. Regional Monthly Prayer: 24 Oct — <em>Teenagers as Gate Protectors</em>. Preparations began for the 50-Day Bible Study Challenge (Nov 1–Dec 20).</p>
+          </div>
+        </div>
+
+        <!-- Other notes -->
+        <div class="item">
+          <button class="title" aria-expanded="false">
+            Other Notes &amp; Summary
+            <span class="caret">▾</span>
+          </button>
+          <div class="content">
+            <p>Major activities include Bible study (1st &amp; 3rd Wednesdays), Teens Thursday (last Thursday monthly) and Regional Monthly Prayer (3rd Friday). TLDA cohorts continued, and Operation S.T.L efforts progressed though not all provinces were fully reached.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Activities -->
+    <section id="activities" class="card" tabindex="0">
+      <div class="section-title"><h2>Lighthouse Activities</h2></div>
+      <p class="muted">
+        Main activities: Bible study (1st & 3rd Wednesdays), Teens Thursday (last Thursday of the month),
+        and Regional Monthly Prayer (3rd Friday). Other activities include posting edifying content, counsel for teens,
+        the Lighthouse Bingo Challenge, worship nights, and outreach (Operation S.T.L).
+      </p>
+    </section>
+
+    <!-- Challenges & Solutions -->
+    <section id="challenges" class="card" tabindex="0">
+      <div class="section-title"><h2>Challenges &amp; Solutions</h2></div>
+
+      <div class="row">
+        <div class="col" style="min-width:260px">
+          <h3 style="margin:0 0 8px 0">Challenges</h3>
+          <ul style="margin-top:8px;color:var(--muted)">
+            <li>Low participation from teenagers and executives</li>
+            <li>Insufficient publicity / few media-inclined members</li>
+            <li>Inconsistency in flyer design and production</li>
+            <li>April & May had no activity</li>
+          </ul>
+        </div>
+
+        <div class="col" style="min-width:260px">
+          <h3 style="margin:0 0 8px 0">Solutions / Plans</h3>
+          <ul style="margin-top:8px;color:var(--muted)">
+            <li>Increase publicity by 40% and recruit more media-inclined members</li>
+            <li>Provide training for graphics designers</li>
+            <li>Plan activities earlier and keep a 3-week content/speaker schedule</li>
+            <li>Strengthen follow-up for new converts and outreach expansion</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Failures -->
+    <section id="failures" class="card" tabindex="0">
+      <div class="section-title"><h2>Failures (Recorded)</h2></div>
+      <ol style="margin-top:10px;color:var(--muted)">
+        <li>Inability to hold Light Speaks (online debate)</li>
+        <li>Inability to host Skill Sense (skills-awareness Teens Thursday)</li>
+        <li>Not fully spreading the Light to all provinces</li>
+        <li>No activity in April and May</li>
+      </ol>
+    </section>
+
+    <!-- Pending -->
+    <section id="pending" class="card" tabindex="0">
+      <div class="section-title"><h2>Pending Activities</h2></div>
+      <ul style="margin-top:10px;color:var(--muted)">
+        <li>Discipleship Academy (for those saved at Judah concert)</li>
+        <li>50-Day Bible Study Challenge (Acts, Romans, Ephesians) — Nov 1 to Dec 20</li>
+        <li>Teen Thursday (27 Nov) — Theme: My Mental Health</li>
+      </ul>
+    </section>
+
+    <!-- Members Table -->
+    <section id="members" class="card" tabindex="0">
+      <div class="section-title"><h2>Lighthouse Members</h2></div>
+     
+      <div class="table-wrap" style="margin-top:12px;">
+        <table role="table" aria-label="Lighthouse members table">
+          <thead>
+            <tr><th>Name</th><th>Province</th><th>Position</th></tr>
+          </thead>
+          <tbody>
+            <!-- original list (with positions when available) -->
+            <tr><td>Igbon Joshua</td><td>LP67</td><td>Head of Department (HOD)</td></tr>
+            <tr><td>Olayinka Isaac</td><td>LP39</td><td>Assistant Head of Department (AHOD)</td></tr>
+        <tr><td>Nwaogu Asher</td><td>LP46</td><td>Asst. General Secretary / PRO</td></tr>
+            <tr><td>Salau Abisola</td><td>LP67</td><td>General Secretary</td></tr>
+            <tr><td>Ajayi Israel</td><td>LP39</td><td>Prayer Director</td></tr>
+            <tr><td>Isaac Okwubuor</td><td>LP67</td><td>Asst. Bible Study Director</td></tr>
+            <tr><td>Rebecca Adedeji</td><td>LP46</td><td>Bible Study Director</td></tr>
+            <tr><td>Opeyemi Samson</td><td>LP46</td><td>Vice Principal TLDA (Academics)</td></tr>
+            <tr><td>Opeyemi Faithful</td><td>LP67</td><td>Follow Up (Lighthouse Bible Study)</td></tr>
+            <tr><td>Moses Olatunji</td><td>LP48</td><td>Asst. Evangelism Director</td></tr>
+            <tr><td>Fadesola Evelyn</td><td>LP05</td><td>Vice Principal 2 (Administration), TLDA</td></tr>
+            <tr><td>Samuel Precious</td><td>LP39</td><td>Recruitment Officer</td></tr>
+            <tr><td>Folagbade Omotinuolawa</td><td>LP39</td><td>Asst. Media Unit Head 2</td></tr>
+            <tr><td>Frank Stephanie</td><td>LP46</td><td>Evangelism Director</td></tr>
+            <tr><td>Favour Bassey</td><td>LP46</td><td>Asst. PRO</td></tr>
+            <tr><td>Alao Praise</td><td>Region HQ</td><td>Watch Guide</td></tr>
+            <tr><td>Alao Favour</td><td>Region HQ</td><td>Asst. Media Unit Head 1</td></tr>
+            <tr><td>Ezeora Chiamaka</td><td>LP46</td><td>Media Unit Head</td></tr>
+            <tr><td>Osilaja Oluwatosin</td><td>LP05</td><td>Asst. Prayer Director</td></tr>
+            <tr><td>Efe Umukoro</td><td>LP67</td><td>Intercessory Prayers &amp; Follow Up</td></tr>
+            <tr><td>Sharon Oyindamola</td><td>LP48</td><td>(No position)</td></tr>
+            <tr><td>Owolabi Comfort</td><td>LP46</td><td>(No longer in department)</td></tr>
+            <tr><td>Akinnola Eniola</td><td>LP67</td><td>Research &amp; Development</td></tr>
+            <tr><td>Uchegbulam Kendra</td><td>Regional HQ</td><td>Asst. Outreach Director</td></tr>
+            <tr><td>Akorede Dorcas</td><td>LP39</td><td>S.T.L Operation Secretary</td></tr>
+            <tr><td>Olanrewaju Precious</td><td>LP48</td><td>Principal TLDA</td></tr>
+            <tr><td>Honourable Divine</td><td></td><td>Asst. Research &amp; Development</td></tr>
+            <tr><td>Adedeji Victor</td><td>LP05</td><td>(No position)</td></tr>
+
+            <!-- Additional members requested to be only in the members list -->
+            <tr><td>Akorede Emmanuel</td><td>LP39</td><td></td></tr>
+            <tr><td>Oludipe Elizabeth</td><td>LP39</td><td></td></tr>
+            <tr><td>Adebayo Marvelous</td><td>LP24</td><td></td></tr>
+            <tr><td>Egbuson Daniel</td><td>LP46</td><td></td></tr>
+            <tr><td>Anthony Cash</td><td>LP24</td><td></td></tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <button id="topBtn" aria-label="Back to top">↑</button>
+
+  <footer role="contentinfo">
+    Shining for the Kingdom
+  </footer>
+
+  <script>
+    // Smooth scroll for TOC links
+    document.querySelectorAll('.toc-link').forEach(link=>{
+      link.addEventListener('click', function(e){
+        e.preventDefault();
+        const href = this.getAttribute('href');
+        const el = document.querySelector(href);
+        if(!el) return;
+        el.scrollIntoView({behavior:'smooth', block:'start'});
+        // small focus for accessibility
+        setTimeout(()=>el.focus({preventScroll:true}), 600);
+      });
+    });
+
+    // Accordion behavior
+    document.querySelectorAll('.accordion .item').forEach(item=>{
+      const btn = item.querySelector('.title');
+      const content = item.querySelector('.content');
+      const caret = btn.querySelector('.caret');
+      btn.addEventListener('click', ()=>{
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        // close all other items (optional)
+        document.querySelectorAll('.accordion .item .title').forEach(t=>{
+          t.setAttribute('aria-expanded','false');
+          t.nextElementSibling && (t.nextElementSibling.style.display = 'none');
+          t.querySelector('.caret') && (t.querySelector('.caret').style.transform = 'rotate(0deg)');
+        });
+        if(!expanded){
+          btn.setAttribute('aria-expanded','true');
+          content.style.display = 'block';
+          caret.style.transform = 'rotate(180deg)';
+        } else {
+          btn.setAttribute('aria-expanded','false');
+          content.style.display = 'none';
+          caret.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+
+    // Fade-in animation on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.card').forEach(c=>observer.observe(c));
+
+    // Back to top button
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY > 450) topBtn.style.display = 'block';
+      else topBtn.style.display = 'none';
+    });
+    topBtn.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+    // small accessibility: make accordion keyboard friendly
+    document.querySelectorAll('.accordion .title').forEach(btn=>{
+      btn.setAttribute('role','button');
+      btn.setAttribute('tabindex','0');
+      btn.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          btn.click();
+        }
+      });
+    });
+
+    // Ensure initial small delay so header doesn't get focused unexpectedly
+    setTimeout(()=>document.querySelector('main').focus && document.querySelector('main').focus(), 500);
+  </script>
+
+</body>
+</html>
